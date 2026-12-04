@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'com.scrumdapp'
-version = '0.0.1-SNAPSHOT'
+version = '1.0'
 description = 'Realtime-service'
 
 java {
@@ -33,6 +33,7 @@ dependencies {
     implementation 'org.jetbrains.kotlin:kotlin-reflect'
     implementation 'tools.jackson.module:jackson-module-kotlin'
     implementation 'com.scrumdapp:passport-plugin:0.0.2'
+    implementation "com.scrumdapp.pkgs:kafka:0.0.4"
     testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-kafka-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
