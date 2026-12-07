@@ -16,17 +16,17 @@ import tools.jackson.databind.ObjectMapper
 class GroupUserKafkaListener(
     val template: SimpMessagingTemplate
 ) {
-    @KafkaListener(topics = ["com.scrumdapp.groups.user_added.v1"])
+    @KafkaListener
     fun userAddedToGroup(@Payload data: GroupUserAddedV1) {
         template.convertAndSend("/groups/${data.groupId}/users.added", GroupUserAdded.fromMessage(data))
     }
 
-    @KafkaListener(topics = ["com.scrumdapp.groups.user_updated.v1"])
+    @KafkaListener
     fun groupUserUpdated(@Payload data: GroupUserUpdatedV1) {
         template.convertAndSend("/groups/${data.groupId}/users.updated", GroupUserUpdated.fromMessage(data))
     }
 
-    @KafkaListener(topics = ["com.scrumdapp.groups.user_removed.v1"])
+    @KafkaListener
     fun userRemovedFromGroup(@Payload data: GroupUserRemovedV1) {
         template.convertAndSend("/groups/${data.groupId}/users.removed", GroupUserRemoved.fromMessage(data))
     }
