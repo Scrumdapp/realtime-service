@@ -1,9 +1,9 @@
 package com.scrumdapp.realtimeservice.checkpoints
 
+import com.scrumdapp.pkgs.kafka.messages.checkpoints.CheckpointSessionCreatedV1
+import com.scrumdapp.pkgs.kafka.messages.checkpoints.CheckpointUpdatedV1
 import com.scrumdapp.realtimeservice.checkpoints.dto.CheckpointSessionCreatedEvent
 import com.scrumdapp.realtimeservice.checkpoints.dto.CheckpointUpdatedEvent
-import com.scrumdapp.realtimeservice.checkpoints.events.CheckpointSessionCreatedV1
-import com.scrumdapp.realtimeservice.checkpoints.events.UserCheckpointUpdatedV1
 import org.springframework.kafka.annotation.KafkaListener
 import org.springframework.messaging.simp.SimpMessagingTemplate
 import org.springframework.stereotype.Controller
@@ -17,12 +17,12 @@ class GroupKafkaListener(
 
     @KafkaListener
     fun sessionCreated(data: CheckpointSessionCreatedV1) {
-        template.convertAndSend("/groups/${data.groupId}/sessions.created", CheckpointSessionCreatedEvent(data.sessionId))
+        template.convertAndSend("/groups/${data.groupId}/sessions.created", CheckpointSessionCreatedEvent.fromMessage(data))
     }
 
     @KafkaListener
-    fun checkpointUpdated(data: CheckpointUpda) {
-        template.convertAndSend("/sessions/${data.sessionId}/checkpoint.updated", CheckpointUpdatedEvent(data.userId))
+    fun checkpointUpdated(data: CheckpointUpdatedV1) {
+        template.convertAndSend("/sessions/${data.sessionId}/checkpoint.updated", CheckpointUpdatedEvent.fromMessage(data))
     }
 
 }
