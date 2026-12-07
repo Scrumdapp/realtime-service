@@ -21,6 +21,7 @@ class WebsocketSecurityConfig {
         builder: MessageMatcherDelegatingAuthorizationManager.Builder
     ) = builder.apply {
         simpSubscribeDestMatchers("/groups/{groupId}/sessions.created").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
+        simpSubscribeDestMatchers("/sessions/{groupId}/checkpoint.updated").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
         simpSubscribeDestMatchers("/groups/{groupId}/users.added").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
         simpSubscribeDestMatchers("/groups/{groupId}/users.updated").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
         simpSubscribeDestMatchers("/groups/{groupId}/users.removed").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
