@@ -7,14 +7,11 @@ import com.scrumdapp.realtimeservice.checkpoints.dto.CheckpointUpdatedEvent
 import org.springframework.kafka.annotation.KafkaListener
 import org.springframework.messaging.simp.SimpMessagingTemplate
 import org.springframework.stereotype.Controller
-import tools.jackson.databind.ObjectMapper
 
 @Controller
-class GroupKafkaListener(
+class CheckpointKafkaListener(
     val template: SimpMessagingTemplate
 ) {
-    val parser = ObjectMapper()
-
     @KafkaListener
     fun sessionCreated(data: CheckpointSessionCreatedV1) {
         template.convertAndSend("/groups/${data.groupId}/sessions.created", CheckpointSessionCreatedEvent.fromMessage(data))
@@ -24,5 +21,4 @@ class GroupKafkaListener(
     fun checkpointUpdated(data: CheckpointUpdatedV1) {
         template.convertAndSend("/sessions/${data.sessionId}/checkpoint.updated", CheckpointUpdatedEvent.fromMessage(data))
     }
-
 }
