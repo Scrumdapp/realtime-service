@@ -15,14 +15,14 @@ class GroupKafkaListener(
 ) {
     val parser = ObjectMapper()
 
-    @KafkaListener(topics = ["com.scrumdapp.checkpoints.sessions.created.v1"])
+    @KafkaListener
     fun sessionCreated(data: CheckpointSessionCreatedV1) {
         template.convertAndSend("/groups/${data.groupId}/sessions.created", CheckpointSessionCreatedEvent(data.sessionId))
     }
 
-    @KafkaListener(topics = ["com.scrumdapp.checkpoints.updated.v1"])
-    fun checkpointUpdated(data: UserCheckpointUpdatedV1) {
-        template.convertAndSend("/sessions/${data.sessionId}/checkpoints.updated", CheckpointUpdatedEvent(data.userId))
+    @KafkaListener
+    fun checkpointUpdated(data: CheckpointUpda) {
+        template.convertAndSend("/sessions/${data.sessionId}/checkpoint.updated", CheckpointUpdatedEvent(data.userId))
     }
 
 }
