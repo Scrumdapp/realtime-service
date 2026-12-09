@@ -3,10 +3,9 @@ package com.scrumdapp.realtimeservice.checkpoints.dto
 import com.scrumdapp.pkgs.kafka.messages.checkpoints.CheckpointUpdatedV1
 
 data class CheckpointUpdatedEvent(
-    val checkpointId: Long,
+    val id: Long,
+    val groupUser: Long,
     val sessionId: Long,
-    val groupId: Long,
-    val userId: Long,
     val presence: Int?,
     val stars: Int?,
     val comment: String?,
@@ -16,9 +15,8 @@ data class CheckpointUpdatedEvent(
         fun fromMessage(msg: CheckpointUpdatedV1): CheckpointUpdatedEvent {
             return CheckpointUpdatedEvent(
                 msg.checkpointId,
-                msg.sessionId,
-                msg.groupId,
                 msg.userId,
+                msg.sessionId,
                 msg.presence,
                 msg.stars,
                 msg.comment,
