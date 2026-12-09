@@ -4,8 +4,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
 
 @SpringBootApplication
-class RealtimeServiceApplication
+class StompServiceApplication
 
 fun main(args: Array<String>) {
-    runApplication<com.scrumdapp.stompservice.RealtimeServiceApplication>(*args)
+    runApplication<StompServiceApplication>(*args)
 }
