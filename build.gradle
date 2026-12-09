@@ -7,7 +7,7 @@ plugins {
 
 group = 'com.scrumdapp'
 version = '1.0'
-description = 'Realtime-service'
+description = 'Stomp-service'
 
 java {
     toolchain {

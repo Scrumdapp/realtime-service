@@ -20,6 +20,6 @@ RUN gradle bootJar --no-daemon
 FROM amazoncorretto:21 AS runtime
 EXPOSE 3000
 RUN mkdir /app
-COPY --from=build /home/gradle/src/build/libs/*.jar /app/realtime-service.jar
+COPY --from=build /home/gradle/src/build/libs/*.jar /app/stomp-service.jar
 WORKDIR /app
-ENTRYPOINT ["java","-jar","realtime-service.jar"]
+ENTRYPOINT ["java","-jar","stomp-service.jar"]
