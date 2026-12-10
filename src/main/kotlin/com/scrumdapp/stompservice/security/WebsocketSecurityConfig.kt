@@ -19,11 +19,7 @@ class WebsocketSecurityConfig {
         passportService: PassportService,
         builder: MessageMatcherDelegatingAuthorizationManager.Builder
     ) = builder.apply {
-<<<<<<<< HEAD:src/main/kotlin/com/scrumdapp/stompservice/security/WebsocketSecurityConfig.kt
         simpSubscribeDestMatchers("/groups/{groupId}/session.created").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
-========
-        simpSubscribeDestMatchers("/groups/{groupId}/sessions.created").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
->>>>>>>> main:src/main/kotlin/com/scrumdapp/realtimeservice/security/WebsocketSecurityConfig.kt
         simpSubscribeDestMatchers("/sessions/{groupId}/checkpoint.updated").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
         simpSubscribeDestMatchers("/groups/{groupId}/users.added").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
         simpSubscribeDestMatchers("/groups/{groupId}/users.updated").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
