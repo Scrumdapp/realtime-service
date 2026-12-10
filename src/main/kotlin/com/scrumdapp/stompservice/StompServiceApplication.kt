@@ -1,11 +1,11 @@
-package com.scrumdapp.realtimeservice
+package com.scrumdapp.stompservice
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
 
 @SpringBootApplication
-class RealtimeServiceApplication
+class StompServiceApplication
 
 fun main(args: Array<String>) {
-    runApplication<RealtimeServiceApplication>(*args)
+    runApplication<StompServiceApplication>(*args)
 }
