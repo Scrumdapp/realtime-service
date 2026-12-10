@@ -1,7 +1,7 @@
 package com.scrumdapp.stompservice.security.authorizers.resourceFinder
 
 import com.scrumdapp.passportplugin.jwt.PassportContent
-import com.scrumdapp.realtimeservice.security.authorizers.ObjectAuthorizationContext
+import com.scrumdapp.stompservice.security.authorizers.ObjectAuthorizationContext
 
 class VariableResourceFinder(
     val variableName: String

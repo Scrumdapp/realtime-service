@@ -14,7 +14,7 @@ class CheckpointKafkaListener(
 ) {
     @KafkaListener
     fun sessionCreated(data: CheckpointSessionCreatedV1) {
-        template.convertAndSend("/groups/${data.groupId}/sessions.created", CheckpointSessionCreatedEvent.fromMessage(data))
+        template.convertAndSend("/groups/${data.groupId}/session.created", CheckpointSessionCreatedEvent.fromMessage(data))
     }
 
     @KafkaListener

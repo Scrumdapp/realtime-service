@@ -1,7 +1,7 @@
 package com.scrumdapp.stompservice.security.authorizers.valueMatchers
 
 import com.scrumdapp.passportplugin.jwt.PassportContent
-import com.scrumdapp.realtimeservice.security.authorizers.ObjectAuthorizationContext
+import com.scrumdapp.stompservice.security.authorizers.ObjectAuthorizationContext
 
 interface PassportAuthorizer {
 

@@ -1,10 +1,9 @@
 package com.scrumdapp.stompservice.security
 
 import com.scrumdapp.passportplugin.jwt.PassportService
-import com.scrumdapp.realtimeservice.security.authorizers.PassportAuthorizationManager
-import com.scrumdapp.realtimeservice.security.authorizers.passport
-import com.scrumdapp.realtimeservice.security.authorizers.resourceFinder.VariableResourceFinder
-import com.scrumdapp.realtimeservice.security.authorizers.valueMatchers.VerifyGroupAccess
+import com.scrumdapp.stompservice.security.authorizers.passport
+import com.scrumdapp.stompservice.security.authorizers.resourceFinder.VariableResourceFinder
+import com.scrumdapp.stompservice.security.authorizers.valueMatchers.VerifyGroupAccess
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.messaging.support.ChannelInterceptor
@@ -20,7 +19,7 @@ class WebsocketSecurityConfig {
         passportService: PassportService,
         builder: MessageMatcherDelegatingAuthorizationManager.Builder
     ) = builder.apply {
-        simpSubscribeDestMatchers("/groups/{groupId}/sessions.created").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
+        simpSubscribeDestMatchers("/groups/{groupId}/session.created").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
         simpSubscribeDestMatchers("/sessions/{groupId}/checkpoint.updated").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
         simpSubscribeDestMatchers("/groups/{groupId}/users.added").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))
         simpSubscribeDestMatchers("/groups/{groupId}/users.updated").passport(passportService, VerifyGroupAccess(VariableResourceFinder("groupId")))

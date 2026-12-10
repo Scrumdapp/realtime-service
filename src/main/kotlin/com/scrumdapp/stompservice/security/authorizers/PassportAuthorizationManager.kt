@@ -1,7 +1,7 @@
 package com.scrumdapp.stompservice.security.authorizers
 
 import com.scrumdapp.passportplugin.jwt.PassportService
-import com.scrumdapp.realtimeservice.security.authorizers.valueMatchers.PassportAuthorizer
+import com.scrumdapp.stompservice.security.authorizers.valueMatchers.PassportAuthorizer
 import org.springframework.security.authorization.AuthorizationManager
 import org.springframework.security.authorization.AuthorizationResult
 import org.springframework.security.core.Authentication

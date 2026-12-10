@@ -3,9 +3,9 @@ package com.scrumdapp.stompservice.groupUsers
 import com.scrumdapp.pkgs.kafka.messages.groups.GroupUserAddedV1
 import com.scrumdapp.pkgs.kafka.messages.groups.GroupUserRemovedV1
 import com.scrumdapp.pkgs.kafka.messages.groups.GroupUserUpdatedV1
-import com.scrumdapp.realtimeservice.groupUsers.dto.GroupUserAdded
-import com.scrumdapp.realtimeservice.groupUsers.dto.GroupUserRemoved
-import com.scrumdapp.realtimeservice.groupUsers.dto.GroupUserUpdated
+import com.scrumdapp.stompservice.groupUsers.dto.GroupUserAdded
+import com.scrumdapp.stompservice.groupUsers.dto.GroupUserRemoved
+import com.scrumdapp.stompservice.groupUsers.dto.GroupUserUpdated
 import org.springframework.kafka.annotation.KafkaListener
 import org.springframework.messaging.handler.annotation.Payload
 import org.springframework.messaging.simp.SimpMessagingTemplate

@@ -1,8 +1,8 @@
 package com.scrumdapp.stompservice.security.authorizers.valueMatchers
 
 import com.scrumdapp.passportplugin.jwt.PassportContent
-import com.scrumdapp.realtimeservice.security.authorizers.ObjectAuthorizationContext
-import com.scrumdapp.realtimeservice.security.authorizers.resourceFinder.ResourceFinder
+import com.scrumdapp.stompservice.security.authorizers.ObjectAuthorizationContext
+import com.scrumdapp.stompservice.security.authorizers.resourceFinder.ResourceFinder
 
 class VerifyGroupAccess(
     val resourceFinder: ResourceFinder
