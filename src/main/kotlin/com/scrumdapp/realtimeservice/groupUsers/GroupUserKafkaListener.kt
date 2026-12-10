@@ -16,17 +16,17 @@ class GroupUserKafkaListener(
     val template: SimpMessagingTemplate
 ) {
     @KafkaListener
-    fun userAddedToGroup(@Payload data: GroupUserAddedV1) {
+    fun userAddedToGroup(data: GroupUserAddedV1) {
         template.convertAndSend("/groups/${data.groupId}/user.added", GroupUserAdded.fromMessage(data))
     }
 
     @KafkaListener
-    fun groupUserUpdated(@Payload data: GroupUserUpdatedV1) {
+    fun groupUserUpdated(data: GroupUserUpdatedV1) {
         template.convertAndSend("/groups/${data.groupId}/user.updated", GroupUserUpdated.fromMessage(data))
     }
 
     @KafkaListener
-    fun userRemovedFromGroup(@Payload data: GroupUserRemovedV1) {
+    fun userRemovedFromGroup(data: GroupUserRemovedV1) {
         template.convertAndSend("/groups/${data.groupId}/user.removed", GroupUserRemoved.fromMessage(data))
     }
 }
