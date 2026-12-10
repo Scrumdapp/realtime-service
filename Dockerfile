@@ -2,7 +2,7 @@
 FROM gradle:9.9-jdk21-corretto AS cache
 RUN mkdir -p /home/gradle/cache_home
 ENV GRADLE_USER_HOME=/home/gradle/cache_home
-COPY build.gradle.kts settings.gradle.kts /home/gradle/app/
+COPY build.gradle settings.gradle /home/gradle/app/
 COPY gradle /home/gradle/app/gradle
 WORKDIR /home/gradle/app
 RUN gradle dependencies --no-daemon
@@ -20,6 +20,6 @@ RUN gradle bootJar --no-daemon
 FROM amazoncorretto:21 AS runtime
 EXPOSE 3000
 RUN mkdir /app
-COPY --from=build /home/gradle/src/build/libs/*.jar /app/realtime-service.jar
+COPY --from=build /home/gradle/src/build/libs/*.jar /app/stomp-service.jar
 WORKDIR /app
-ENTRYPOINT ["java","-jar","realtime-service.jar"]
+ENTRYPOINT ["java","-jar","stomp-service.jar"]

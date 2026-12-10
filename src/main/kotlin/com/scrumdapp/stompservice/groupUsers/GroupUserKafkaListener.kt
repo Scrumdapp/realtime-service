@@ -1,0 +1,31 @@
+package com.scrumdapp.stompservice.groupUsers
+
+import com.scrumdapp.pkgs.kafka.messages.groups.GroupUserAddedV1
+import com.scrumdapp.pkgs.kafka.messages.groups.GroupUserRemovedV1
+import com.scrumdapp.pkgs.kafka.messages.groups.GroupUserUpdatedV1
+import com.scrumdapp.stompservice.groupUsers.dto.GroupUserAdded
+import com.scrumdapp.stompservice.groupUsers.dto.GroupUserRemoved
+import com.scrumdapp.stompservice.groupUsers.dto.GroupUserUpdated
+import org.springframework.kafka.annotation.KafkaListener
+import org.springframework.messaging.simp.SimpMessagingTemplate
+import org.springframework.stereotype.Controller
+
+@Controller
+class GroupUserKafkaListener(
+    val template: SimpMessagingTemplate
+) {
+    @KafkaListener
+    fun userAddedToGroup(data: GroupUserAddedV1) {
+        template.convertAndSend("/groups/${data.groupId}/user.added", GroupUserAdded.fromMessage(data))
+    }
+
+    @KafkaListener
+    fun groupUserUpdated(data: GroupUserUpdatedV1) {
+        template.convertAndSend("/groups/${data.groupId}/user.updated", GroupUserUpdated.fromMessage(data))
+    }
+
+    @KafkaListener
+    fun userRemovedFromGroup(data: GroupUserRemovedV1) {
+        template.convertAndSend("/groups/${data.groupId}/user.removed", GroupUserRemoved.fromMessage(data))
+    }
+}
