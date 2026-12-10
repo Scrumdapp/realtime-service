@@ -7,7 +7,6 @@ import com.scrumdapp.stompservice.groupUsers.dto.GroupUserAdded
 import com.scrumdapp.stompservice.groupUsers.dto.GroupUserRemoved
 import com.scrumdapp.stompservice.groupUsers.dto.GroupUserUpdated
 import org.springframework.kafka.annotation.KafkaListener
-import org.springframework.messaging.handler.annotation.Payload
 import org.springframework.messaging.simp.SimpMessagingTemplate
 import org.springframework.stereotype.Controller
 
