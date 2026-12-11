@@ -19,6 +19,6 @@ class CheckpointKafkaListener(
 
     @KafkaListener
     fun checkpointUpdated(data: CheckpointUpdatedV1) {
-        template.convertAndSend("/sessions/${data.sessionId}/checkpoint.updated", CheckpointUpdatedEvent.fromMessage(data))
+        template.convertAndSend("/groups/${data.groupId}/checkpoint.updated", CheckpointUpdatedEvent.fromMessage(data))
     }
 }
